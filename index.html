@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h1>Formulario con validación</h1>
+
+        <form id="miFormulario" novalidate>
+            
+            <div class="field">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required aria-describedby="errorNombre"
+                    aria-invalid="false" autocomplete="name" placeholder="Ej: Marcos" />
+                <p id="errorNombre" class="error" role="alert" aria-live="polite">
+                    Campo no válido (3-20 letras, sin espacios ni números).
+                </p>
+            </div>
+
+            
+            <div class="field">
+                <label for="edad">Edad</label>
+                <input type="number" id="edad" name="edad" required aria-describedby="errorEdad" aria-invalid="false"
+                    inputmode="numeric" min="18" max="120" placeholder="Ej: 34" />
+                <p id="errorEdad" class="error" role="alert" aria-live="polite">
+                    Campo no válido (entre 18 y 120).
+                </p>
+            </div>
+
+            
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required aria-describedby="errorEmail" aria-invalid="false"
+                    autocomplete="email" placeholder="ejemplo@correo.com" />
+                <p id="errorEmail" class="error" role="alert" aria-live="polite">
+                    Campo no válido. Ingresá un email con formato correcto.
+                </p>
+            </div>
+
+            <button type="submit" id="btnEnviar" disabled>Enviar</button>
+        </form>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
